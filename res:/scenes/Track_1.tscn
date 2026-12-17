@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="Track_1" type="Node3D" parent="" editable_override="3">
+<name>Forest Trail</name>
+<worldEnvironment>
+<bgColor>
+<Color rgba="0.45" g="0.8" b="0.55" a="1.0"/>
+</bgColor>
+<ambientLight>
+<Energy>1.0</Energy>
+</ambientLight>
+<farPlane>300.0</farPlane>
+</worldEnvironment>
+<children>
+<Terrain3D name="ForestFloor">
+<shader_script>res://shaders/forest_terrain.shader</shader_script>
+</Terrain3D>
+<ResourceArray name="Trees">
+<Resource>res://scenes/Tree.tscn</Resource>
+</ResourceArray>
+<Path3D name="RoadPath">
+<target_position>0, 2, 0</target_position>
+<target_position>0, 2, -10</target_position>
+<target_position>5, 2, -20</target_position>
+<target_position>-5, 2, -30</target_position>
+<target_position>0, 2, -40</target_position>
+</Path3D>
+<Marker3D name="Checkpoint1">
+<position>0, 1, -10</position>
+</Marker3D>
+<Marker3D name="Checkpoint2">
+<position>5, 1, -25</position>
+</Marker3D>
+<Marker3D name="Checkpoint3">
+<position>-5, 1, -40</position>
+</Marker3D>
+<CSGBox name="Rock1" position="(10, 0.5, -15)" size="(2, 1, 2)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.5" g="0.5" b="0.5" a="1.0"/>
+	# Fallen logs
+<CSGBox name="Log1" position="(3, 0.3, -5)" size="(1, 0.5, 1)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.4" g="0.3" b="0.2" a="1.0"/>
+	# Tree cluster
+<CSGBox name="TreeCluster1" position="(7, 0.5, -8)" size="(1, 1, 1)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.3" g="0.5" b="0.3" a="1.0"/>
+	# Additional tree
+<CSGBox name="Tree1" position="(2, 0.5, -12)" size="(1, 2, 1)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.3" g="0.5" b="0.3" a="1.0"/>
+	# Checkpoint 4 (finish line area)
+<Marker3D name="Checkpoint4">
+<position>0, 1, -35</position>
+</Marker3D>
+
+	# Start/finish arch
+<CSGBox name="FinishArch" position="(0, 1, -38)" size="(8, 2, 2)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="1.0" g="0.8" b="0.3" a="1.0"/>
+	# Tree line along track
+<CSGBox name="TreeLine" position="(-8, 0.5, -30)" size="(1, 1, 20)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.3" g="0.5" b="0.3" a="1.0"/>
+</children>
+</node>

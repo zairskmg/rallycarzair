@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="TestTrack" type="Node3D" parent="" editable_override="3">
+	<worldEnvironment>
+		<shadowsEnabled>On</shadowsEnabled>
+		<bgColor>
+			<Color rgba="0.529" g="0.808" b="0.922" a="1.0"/>
+		</bgColor>
+		<ambientLight>
+			<Energy>0.5</Energy>
+		</ambientLight>
+		<farPlane>200.0</farPlane>
+		<rayLength>150.0</rayLength>
+	</worldEnvironment>
+	<children>
+		<DirectionalLight3D name="Sun">
+			<energy>2.0</energy>
+			<shadowEnabled>On</shadowEnabled>
+			<direction>
+				<-0.5, -1.0, -0.3>
+			</direction>
+			<shadowSize>1024</shadowSize>
+		</DirectionalLight3D>
+		<StaticBody3D name="Ground">
+			<collisionShape3D>
+				<PlaneShape3D plane="Vector3.UP, 0.0"/>
+			</collisionShape3D>
+			<MeshInstance3D>
+				<Mesh>
+					<PlaneMesh quadrants="4" hallow="false" doubleSided="true" subdivide="100"/>
+				</Mesh>
+				<ShaderMaterial shaderName="GroundShader">
+					<parameter name="albedoColor">
+						<Color rgba="0.4" g="0.4" b="0.4" a="1.0"/>

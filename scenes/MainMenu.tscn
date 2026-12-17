@@ -1,0 +1,402 @@
+[gd_scene format=3 uid="uid://dfen13wc45vju"]
+
+[ext_resource type="Script" uid="uid://d122rude2xeoc" path="res://scripts/MainMenu.gd" id="1_menu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.18, 0.45, 0.85, 1)
+sky_horizon_color = Color(0.65, 0.82, 0.96, 1)
+ground_bottom_color = Color(0.22, 0.2, 0.18, 1)
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+tonemap_mode = 3
+glow_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_podium"]
+top_radius = 3.6
+bottom_radius = 4.0
+height = 0.45
+radial_segments = 36
+
+[sub_resource type="BoxMesh" id="BoxMesh_chassis"]
+size = Vector3(1.9, 0.6, 4.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.58, 0.52, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoiler"]
+size = Vector3(1.75, 0.12, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_scoop"]
+size = Vector3(0.68, 0.12, 0.75)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.32
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_rain"]
+radius = 0.08
+height = 0.22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.08, 0.12, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.62, 0.14, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start"]
+bg_color = Color(0.92, 0.46, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Node3D" unique_id=1680110741]
+script = ExtResource("1_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1763276649]
+environment = SubResource("Environment_menu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=48746996]
+transform = Transform3D(0.866025, 0.353553, -0.353553, 0, 0.707107, 0.707107, 0.5, -0.612372, 0.612372, 0, 18, 0)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=834701596]
+transform = Transform3D(0.939693, -0.105195, 0.325366, 0, 0.951057, 0.309017, -0.34202, -0.290381, 0.893699, 1.35, 2.55, 6.2)
+current = true
+fov = 52.0
+
+[node name="PodiumPivot" type="Node3D" parent="." unique_id=1992311567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)
+
+[node name="PodiumCylinder" type="MeshInstance3D" parent="PodiumPivot" unique_id=181271097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.225, 0)
+mesh = SubResource("CylinderMesh_podium")
+
+[node name="PreviewCar" type="Node3D" parent="PodiumPivot" unique_id=771403234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="Chassis" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=79568764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("BoxMesh_chassis")
+
+[node name="Cabin" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=1320803614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.12)
+mesh = SubResource("BoxMesh_cabin")
+
+[node name="Spoiler" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=92624612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -1.85)
+mesh = SubResource("BoxMesh_spoiler")
+
+[node name="Scoop" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=1586051611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.9)
+mesh = SubResource("BoxMesh_scoop")
+
+[node name="WheelFL" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=466811342]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.96, 0, 1.32)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=2104199438]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.96, 0, 1.32)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="WheelRL" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=148523158]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.96, 0, -1.32)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="WheelRR" type="MeshInstance3D" parent="PodiumPivot/PreviewCar" unique_id=1052857230]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.96, 0, -1.32)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="RainParticles" type="CPUParticles3D" parent="." unique_id=1988989990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 7.5, 0)
+emitting = false
+amount = 110
+lifetime = 0.7
+mesh = SubResource("SphereMesh_rain")
+emission_shape = 3
+emission_box_extents = Vector3(8, 1, 8)
+direction = Vector3(0, -1, 0)
+spread = 6.0
+gravity = Vector3(0, -25, 0)
+initial_velocity_min = 16.0
+initial_velocity_max = 22.0
+scale_amount_min = 0.05
+scale_amount_max = 0.08
+color = Color(0.75, 0.86, 0.98, 0.6)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1117671909]
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=832223051]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/Margin" unique_id=1191469836]
+layout_mode = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="CanvasLayer/Margin/HBox" unique_id=258073]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/HBox/LeftPanel" unique_id=916116189]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin" unique_id=1118392846]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="GameTitle" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1117607487]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.18, 1)
+theme_override_font_sizes/font_size = 24
+text = "RALLY LEGENDS 3D — ЧЕМПИОНАТ РАЛЛИ"
+
+[node name="CarNameLabel" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=239192442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Компактный Хэтчбек"
+
+[node name="CarSubtitleLabel" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1110200134]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "WRC Agile 1.6T"
+
+[node name="StatsGrid" type="GridContainer" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=35642134]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="SpeedLbl" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=1146900982]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Скорость:"
+
+[node name="SpeedBar" type="ProgressBar" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=1267868093]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 82.0
+
+[node name="HandlingLbl" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=695699349]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Управление / Дрифт:"
+
+[node name="HandlingBar" type="ProgressBar" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=1415602488]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 95.0
+
+[node name="OffroadLbl" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=22701401]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Проходимость:"
+
+[node name="OffroadBar" type="ProgressBar" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/StatsGrid" unique_id=1105113319]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 80.0
+
+[node name="SectionCars" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=918865901]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "1. ВЫБЕРИТЕ РАЛЛИЙНЫЙ БОЛИД (8 МОДЕЛЕЙ):"
+
+[node name="CarButtonsGrid" type="GridContainer" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1364770305]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="CarBtn0" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=308497747]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "1. Хэтчбек WRC"
+
+[node name="CarBtn1" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=1147160284]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "2. Седан Subaru WRX"
+
+[node name="CarBtn2" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=1299353269]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "3. Багги Дакар V8"
+
+[node name="CarBtn3" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=447319027]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "4. Купе Group B"
+
+[node name="CarBtn4" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=1280507277]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "5. GR Yaris Rally1"
+
+[node name="CarBtn5" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=2025468817]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "6. Lancia Integrale"
+
+[node name="CarBtn6" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=593888945]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "7. Рейд-Пикап T1+"
+
+[node name="CarBtn7" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/CarButtonsGrid" unique_id=1296907281]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "8. Пайкс-Пик Прото"
+
+[node name="SectionTracks" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1241984753]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "2. ВЫБЕРИТЕ КАРТУ / СПЕЦУЧАСТОК (5 ТРАСС):"
+
+[node name="TrackButtonsHBox" type="GridContainer" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1833378801]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+columns = 3
+
+[node name="TrackBtn0" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/TrackButtonsHBox" unique_id=1518219148]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "1. Грязный Лес"
+
+[node name="TrackBtn1" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/TrackButtonsHBox" unique_id=1452776031]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "2. Пустыня А→Б"
+
+[node name="TrackBtn2" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/TrackButtonsHBox" unique_id=440098673]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "3. Каньон А→Б"
+
+[node name="TrackBtn3" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/TrackButtonsHBox" unique_id=413603622]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "4. Снежные Альпы"
+
+[node name="TrackBtn4" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/TrackButtonsHBox" unique_id=2021673535]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "5. Вулкан-Плато"
+
+[node name="SectionWeather" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1214774817]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "3. ПОГОДА И ВРЕМЯ СУТОК:"
+
+[node name="WeatherButtonsGrid" type="GridContainer" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1727608161]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="WeatherBtn0" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/WeatherButtonsGrid" unique_id=1855464673]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Солнечно (День)"
+
+[node name="WeatherBtn1" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/WeatherButtonsGrid" unique_id=583040779]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Облачно (Закат)"
+
+[node name="WeatherBtn2" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/WeatherButtonsGrid" unique_id=1983667221]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Сильный Дождь"
+
+[node name="WeatherBtn3" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox/WeatherButtonsGrid" unique_id=1342816770]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Густой Туман"
+
+[node name="TrackDescLabel" type="Label" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=1224636227]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 12
+text = "Трасса: Грязный Лес"
+autowrap_mode = 2
+
+[node name="StartRaceButton" type="Button" parent="CanvasLayer/Margin/HBox/LeftPanel/Margin/VBox" unique_id=356867645]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_start")
+text = "СТАРТ ГОНКИ (10 СОПЕРНИКОВ)"

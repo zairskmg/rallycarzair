@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="BoostPad" type="Area3D" parent="" editable_override="3">
+	<collision_shape3D>
+		<SphereShape3D radius="3.0"/>
+	</collision_shape3D>
+	<area_3d_mode>3</area_3d_mode>
+	
+	@onready var collision_shape := $CollisionShape3D
+	
+func _ready():
+	process_material.transparency = false
+	process_material.shading_mode = ShadingMode.UNSHADED
+	
+	# Visual - glowing pad
+	process_material.albedo_color = Color(1.0, 0.5, 0.0, 1.0)  # Orange glow
+	process_material.emission_color = Color(1.0, 0.5, 0.0, 1.0)
+	
+	print("Boost Pad created - will give speed boost on contact")
+
+func _on_body_entered(body: Node3D):
+	if body.is_in_group("racers"):
+		# Apply speed boost
+		if body.has_method("apply_boost"):
+			body.apply_boost(50.0)  # 50% speed increase for 3 seconds
+			print("Boost activated for " + body.name)

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="FinishScreen" type="CanvasLayer" parent="" editable_override="3">
+	<canvas_background>
+		<Color rgba="0.0" g="0.0" b="0.0" a="0.85"/>
+	</canvas_background>
+	<children>
+		<VBoxContainer name="FinishPanel" size="(400, 300)" position="(200, 150)">
+			<Label name="RaceResult" text="RACE FINISHED" custom_font_size="48" halign="center" margin_bottom="32" color="gold">
+				<shadow_offset>
+					<Vector2>2.0</Vector2>
+				</shadow_offset>
+			</Label>
+			
+			# Results table container
+<HBoxContainer name="ResultsTable" size="(360, 180)" margin_bottom="20">
+			</HBoxContainer>
+			
+			# Buttons
+<HBoxContainer name="Buttons" size="(360, 60)" halign="center">
+				<Button name="RestartBtn" text="RESTART RACE" custom_font_size="24" margin_right="20"/>
+				<Button name="MenuBtn" text="MAIN MENU" custom_font_size="24"/>
+</HBoxContainer>
+		</VBoxContainer>
+	</children>
+</node>

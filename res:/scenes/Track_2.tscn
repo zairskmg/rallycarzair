@@ -1,0 +1,69 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="Track_2" type="Node3D" parent="" editable_override="3">
+<name>Desert Dunes</name>
+<worldEnvironment>
+<bgColor>
+<Color rgba="0.95" g="0.9" b="0.6" a="1.0"/>
+</bgColor>
+<ambientLight>
+<Energy>1.0</Energy>
+</ambientLight>
+<farPlane>300.0</farPlane>
+</worldEnvironment>
+<children>
+<Terrain3D name="DesertFloor">
+<shader_script>res://shaders/desert_terrain.shader</shader_script>
+</Terrain3D>
+<ResourceArray name="Cacti">
+<Resource>res://scenes/Cactus.tscn</Resource>
+</ResourceArray>
+<Path3D name="RoadPath">
+<target_position>0, 1, 0</target_position>
+<target_position>10, 1, -15</target_position>
+<target_position>20, 1, -30</target_position>
+<target_position>15, 1, -50</target_position>
+<target_position>0, 1, -65</target_position>
+</Path3D>
+<Marker3D name="Checkpoint1">
+<position>0, 0.5, -15</position>
+</Marker3D>
+<Marker3D name="Checkpoint2">
+<position>15, 0.5, -35</position>
+</Marker3D>
+<Marker3D name="Checkpoint3">
+<position>25, 0.5, -55</position>
+</Marker3D>
+<CSGSphere name="Cactus1" position="(8, 0.5, -20)" radius="0.5, 2.0, 0.5">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.3" g="0.7" b="0.3" a="1.0"/>
+	# Additional cacti
+<CSGSphere name="Cactus2" position="(-5, 0.5, -30)" radius="0.3, 1.5, 0.3">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.3" g="0.7" b="0.3" a="1.0"/>
+	# Rock formation
+<CSGBox name="Rock1" position="(12, 0.5, -40)" size="(3, 1, 3)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.6" g="0.5" b="0.4" a="1.0"/>
+	# Checkpoint 4
+<Marker3D name="Checkpoint4">
+<position>30, 0.5, -60</position>
+</Marker3D>
+
+	# Finish line marker
+<CSGBox name="FinishLine" position="(35, 0.5, -65)" size="(5, 0.5, 5)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="1.0" g="0.8" b="0.3" a="1.0"/>
+</children>
+</node>

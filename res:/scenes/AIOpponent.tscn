@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="AIOpponent" type="RigidBody3D" parent="" editable_override="3">
+	<collision_shape3D>
+		<BoxShape3D size="1.5 1.0 4.0"/>
+	</collision_shape3D>
+	<RigidBody3D mode="kinematic">
+	</RigidBody3D>
+	<children>
+		<VisualInstance3D>
+			<Mesh>
+				<CapsuleMesh radius="1.0" height="4.0" subdivisions_meridian="16" subdivisions_parallel="8"/>
+			</Mesh>
+			<ShaderMaterial shader_name="ColorShader">
+				<parameter name="albedo_color">
+					<Color rgba="1.0" g="0.5" b="0.3" a="1.0"/>
+			<AnimationPlayer name="AnimPlayer">
+				<animation_name> idle</animation_name>
+			</AnimationPlayer>
+		</VisualInstance3D>
+		<AI_Racer name="AIController">
+			<max_speed>120.0</max_speed>
+			<aggressiveness>0.5</aggressiveness>
+		</AI_Racer>
+	</children>
+</node>

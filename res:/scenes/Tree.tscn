@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="Tree" type="Node3D" parent="" editable_override="3">
+<children>
+<CSGBox name="Trunk" position="(0, 2, 0)" size="(0.5, 4, 0.5)">
+<material>
+<ShaderMaterial shader_name="ColorShader">
+<parameter name="albedo_color">
+<Color rgba="0.55" g="0.25" b="0.1" a="1.0"/>
+	<CSGSphere name="Leaves" position="(0, 6, 0)" radius="(1.5, 3, 1.5)">
+	<material>
+	<ShaderMaterial shader_name="ColorShader">
+	<parameter name="albedo_color">
+	<Color rgba="0.2" g="0.7" b="0.2" a="1.0"/>
+</children>
+</node>

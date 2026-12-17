@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="MainMenu" type="CanvasLayer" parent="" editable_override="3">
+	<canvas_background>
+		<Color rgba="0.1" g="0.1" b="0.1" a="1.0"/>
+	</canvas_background>
+	<children>
+		# Title
+		<Label name="Title" text="RALLY RACE" position="(0, -200)" size="(400, 80)" halign="center" valign="center" custom_font_size="64" color="white">
+			<shadow_offset>
+				<Vector2>2.0</Vector2>
+			</shadow_offset>
+		</Label>
+		
+		# 3D Car Preview container
+	<Node3D name="CarPreview" position="(0, -100)" rotate="-90.0">
+		<children>
+			<CSGBox name="CarBodyPlaceholder" size="(3, 1, 5)">
+				<material>
+					<ShaderMaterial shader_name="ColorShader">
+						<parameter name="albedo_color">
+							<Color rgba="1.0" g="0.5" b="0.3" a="1.0"/>
+		</children>
+	</Node3D>
+	
+	# UI Panel - Car Selection
+<VBoxContainer name="CarPanel" position="(150, 0)" size="(200, 300)">
+	<Label text="SELECT CAR" custom_font_size="24" margin_bottom="16" color="yellow"/>
+	<HBoxContainer name="CarOptions">
+		<Button name="Car1" text="Compact Hatchback" custom_font_size="16"/>
+		<Button name="Car2" text="Classic Sedan" custom_font_size="16"/>
+		<Button name="Car3" text="Buggy/Offroad" custom_font_size="16"/>
+	</HBoxContainer>
+</VBoxContainer>
+
+	# UI Panel - Track Selection
+<VBoxContainer name="TrackPanel" position="(-150, 0)" size="(200, 300)">
+	<Label text="SELECT TRACK" custom_font_size="24" margin_bottom="16" color="yellow"/>
+	<HBoxContainer name="TrackOptions">
+		<Button name="Track1" text="Forest Trail" custom_font_size="16"/>
+		<Button name="Track2" text="Desert Dunes" custom_font_size="16"/>
+		<Button name="Track3" text="Canyon Run" custom_font_size="16"/>
+	</HBoxContainer>
+</VBoxContainer>
+
+	# UI Panel - Weather/Time
+<VBoxContainer name="WeatherPanel" position="(0, 100)" size="(300, 200)">
+	<Label text="SELECT WEATHER & TIME" custom_font_size="24" margin_bottom="16" color="yellow"/>
+	<HBoxContainer name="WeatherOptions">
+		<OptionButton name="Weather">
+			<item_>Sunny</item>
+			<item_>Cloudy</item>
+			<item_>Rain</item>
+			<item_>Fog</item>
+		</OptionButton>
+	</HBoxContainer>
+	<HBoxContainer name="TimeOptions">
+		<OptionButton name="Time">
+			<item_>Day</item>
+			<item_>Sunset</item>
+			<item_>Night</item>
+		</OptionButton>
+	</HBoxContainer>
+	<Button name="StartRace" text="START RACE" position="(0, 150)" custom_font_size="32" focus_mode="focus">
+		<pressed>

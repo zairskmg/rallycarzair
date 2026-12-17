@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="TestCar" type="VehicleBody3D" parent="">
+  <collision_shape name="Chassis">
+    <box_extents x="1.0" y="0.5" z="2.0"/>
+    <transform>
+      <matrix34>
+        <row0 x="1.0" y="0.0" z="0.0"/>
+        <row1 x="0.0" y="1.0" z="0.0"/>
+        <row2 x="0.0" y="0.0" z="1.0"/>
+        <offset x="0.0" y="1.0" z="0.0"/>
+      </matrix34>
+    </transform>
+  </collision_shape>
+  <vehicle_wheel3d name="FrontLeftWheel">
+    <spring_length>1.0</spring_length>
+    <steer_angle>0.0</steer_angle>
+    <suspenstion_stiffness>50.0</suspenstion_stiffness>
+    <suspenstion_damping>5.0</suspenstion_damping>
+    <suspenstion_max>0.5</suspenstion_max>
+    <radius>0.3</radius>
+    <sideways_friction>1.0</sideways_friction>
+    <longitudinal_friction>1.0</longitudinal_friction>
+  </vehicle_wheel3d>
+  <vehicle_wheel3d name="FrontRightWheel">
+    <spring_length>1.0</spring_length>
+    <steer_angle>0.0</steer_angle>
+    <suspenstion_stiffness>50.0</suspenstion_stiffness>
+    <suspenstion_damping>5.0</suspenstion_damping>
+    <suspenstion_max>0.5</suspenstion_max>
+    <radius>0.3</radius>
+    <sideways_friction>1.0</sideways_friction>
+    <longitudinal_friction>1.0</longitudinal_friction>
+  </vehicle_wheel3d>
+  <vehicle_wheel3d name="RearLeftWheel">
+    <spring_length>1.0</spring_length>
+    <steer_angle>0.0</steer_angle>
+    <suspenstion_stiffness>50.0</suspenstion_stiffness>
+    <suspenstion_damping>5.0</suspenstion_damping>
+    <suspenstion_max>0.5</suspenstion_max>
+    <radius>0.3</radius>
+    <sideways_friction>1.0</sideways_friction>
+    <longitudinal_friction>1.0</longitudinal_friction>
+  </vehicle_wheel3d>
+  <vehicle_wheel3d name="RearRightWheel">
+    <spring_length>1.0</spring_length>
+    <steer_angle>0.0</steer_angle>
+    <suspenstion_stiffness>50.0</suspenstion_stiffness>
+    <suspenstion_damping>5.0</suspenstion_damping>
+    <suspenstion_max>0.5</suspenstion_max>
+    <radius>0.3</radius>
+    <sideways_friction>1.0</sideways_friction>
+    <longitudinal_friction>1.0</longitudinal_friction>
+  </vehicle_wheel3d>
+  <AudioStreamPlayer3D name="EngineAudio" autoplay="true">
+    <audio_stream>res://assets/audio/engine_idle.ogg</audio_stream>
+  </AudioStreamPlayer3D>
+</node>
+</GodotScene>

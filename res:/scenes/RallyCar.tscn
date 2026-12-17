@@ -1,0 +1,75 @@
+[gd_scene load_steps=5 format=3]
+[physics_3d]
+[3d_options] transform/3d/visible_frustum_cull/disabled = false
+[export]
+[metadata]
+<node name="RallyCar" type="VehicleBody3D" parent="" editable_override="3">
+	<collision_shape3D name="Chassis">
+		<BoxShape3D size="2.0 1.0 4.0"/>
+		<transform>
+			<Matrix34>
+				<Row0>1.0 0.0 0.0 0.0</Row0>
+				<Row1>0.0 1.0 0.0 1.5</Row1>
+				<Row2>0.0 0.0 1.0 0.0</Row2>
+			</Matrix34>
+		</transform>
+	</collision_shape3D>
+	<vehicle_wheel3D name="FrontLeftWheel">
+		<steer>True</steer>
+		<traction>True</traction>
+		<radius>0.5</radius>
+		<suspenstionStiffness>50.0</suspenstionStiffness>
+		<suspenstionDamping>5.0</suspenstionDamping>
+		<suspenstionMax>0.5</suspenstionMax>
+		<radius>0.5</radius>
+		<sidewaysFriction>1.0</sidewaysFriction>
+		<longitudinalFriction>1.0</longitudinalFriction>
+	</vehicle_wheel3D>
+	<vehicle_wheel3D name="FrontRightWheel">
+		<steer>True</steer>
+		<traction>True</traction>
+		<radius>0.5</radius>
+		<suspenstionStiffness>50.0</suspenstionStiffness>
+		<suspenstionDamping>5.0</suspenstionDamping>
+		<suspenstionMax>0.5</suspenstionMax>
+		<radius>0.5</radius>
+		<sidewaysFriction>1.0</sidewaysFriction>
+		<longitudinalFriction>1.0</longitudinalFriction>
+	</vehicle_wheel3D>
+	<vehicle_wheel3D name="RearLeftWheel">
+		<steer>False</steer>
+		<traction>True</traction>
+		<radius>0.5</radius>
+		<suspenstionStiffness>50.0</suspenstionStiffness>
+		<suspenstionDamping>5.0</suspenstionDamping>
+		<suspenstionMax>0.5</suspenstionMax>
+		<radius>0.5</radius>
+		<sidewaysFriction>1.0</sidewaysFriction>
+		<longitudinalFriction>1.0</longitudinalFriction>
+	</vehicle_wheel3D>
+	<vehicle_wheel3D name="RearRightWheel">
+		<steer>False</steer>
+		<traction>True</traction>
+		<radius>0.5</radius>
+		<suspenstionStiffness>50.0</suspenstionStiffness>
+		<suspenstionDamping>5.0</suspenstionDamping>
+		<suspenstionMax>0.5</suspenstionMax>
+		<radius>0.5</radius>
+		<sidewaysFriction>1.0</sidewaysFriction>
+		<longitudinalFriction>1.0</longitudinalFriction>
+	</vehicle_wheel3D>
+	<AudioStreamPlayer3D name="EngineAudio">
+		<audioStream>res://assets/audio/engine_idle.ogg</audioStream>
+	</AudioStreamPlayer3D>
+	<SpringArm3D name="SpringArm">
+		<camera3D>res://cameras/ chase_camera3D</camera3D>
+		<length>5.0</length>
+		<cameraLag>0.05</cameraLag>
+	</SpringArm3D>
+	<children>
+		<MeshInstance3D name="CarBody">
+			<mesh>res://assets/meshes/car_body_meshed.mesh</mesh>
+			<material>
+				<ShaderMaterial shaderName="PBRShader">
+					<parameter name="albedoColor">
+						<Color>1.0 0.5 0.3 1.0</Color>
